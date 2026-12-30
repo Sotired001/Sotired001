@@ -1,42 +1,33 @@
-## Applied AI builder and technical implementation lead
+# AI agents for e-commerce operations
 
-I build systems that let AI agents do real work safely, and I get people using them.
+I built **Thread Ops**, the software an apparel shop uses to manage orders from Shopify, Etsy and the front counter. I run it on Linux and support the people who use it.
 
-**What I work on**
+I wrote the **Rust MCP server** that lets AI agents work inside Thread Ops. It has **300+ tools**. An agent’s API key controls which ones it can discover and call.
 
-- **Agent tooling.** I wrote the MCP server that AI agents use to run a real store's day-to-day operations: scoped keys that decide which tools an agent can even see, a flow for agents to ask for access instead of guessing, and a contract test for every tool. The generic core is public: [mcp-agent-tools-core](https://github.com/Sotired001/mcp-agent-tools-core).
-- **Thread Ops.** A production operations platform for apparel decoration shops (inventory, purchasing, pricing, orders), with a Rust backend, a React and TypeScript front end, and Shopify, Etsy and supplier integrations. Live with its first customer.
-- **Running teams of coding agents.** I direct Claude Code and Codex in parallel worktrees behind automated check gates and post-deploy tests. More than 8,000 commits from first commit to production in under eight months. The workflow, extracted and simplified, is public: [coding-agents-kit](https://github.com/Sotired001/coding-agents-kit).
+## How it works in the shop
 
-**Thread Ops, running**
+**Restocking.** An agent compares stock on hand, incoming shipments and supplier availability by size and color. It prepares a purchase order for the owner to review. Drafting the order sends nothing to the supplier.
 
-The code is private, so here it is on its demo store. Every name and number below is made up.
+**Publishing.** A listing preview shows exactly what will change. If someone edits the saved listing before publication, the old preview no longer works. The agent has to fetch a fresh one.
 
-<table>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-home.png" alt="Thread Ops home page: sales, orders due, low stock and top sellers"></td>
-    <td><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-orders.png" alt="Thread Ops orders list with local, Etsy and website orders by stage"></td>
-  </tr>
-  <tr>
-    <td align="center">Home: what is due, what is low, what sells</td>
-    <td align="center">Orders from the counter, Etsy and the website in one list</td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-purchasing.png" alt="Thread Ops purchasing page with purchase orders and what to do next for each"></td>
-    <td><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-production.png" alt="Thread Ops production queue with one row per item to embroider"></td>
-  </tr>
-  <tr>
-    <td align="center">Purchasing: each order says what to do next</td>
-    <td align="center">Production: one row per piece to make</td>
-  </tr>
-</table>
+## Open source
 
-**Before this**
+**[mcp-agent-tools-core](https://github.com/Sotired001/mcp-agent-tools-core)** — A reusable Rust server core with scoped keys, access requests and contract tests. The [stock adjustment contract](https://github.com/Sotired001/mcp-agent-tools-core/blob/main/contract/bike_stock_adjust.json) shows which changes the bike shop demo accepts and which it refuses.
 
-Three years deploying election technology for government offices: onsite rollouts, go-lives on deadlines that could not move, training client staff, and leading up to 70 field contractors at a time.
+**[coding-agents-kit](https://github.com/Sotired001/coding-agents-kit)** — My workflow for Claude Code and Codex, adapted for other repos. Each task gets a Git worktree. The [check script](https://github.com/Sotired001/coding-agents-kit/blob/main/src/check.ts) records which code passed, and the deploy queue can roll back a failed release.
 
-**Tools**
+## Thread Ops in use
 
-Rust, TypeScript, React, SQLite, Linux, self-hosted infrastructure, Model Context Protocol, Claude Code, Codex, locally hosted models.
+The Thread Ops code is private. These screenshots show the demo store with fictional data.
 
-Open to roles in AI deployment, implementation and agent tooling. Remote, or willing to relocate and travel.
+<p>
+  <a href="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-home.png"><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-home.png" alt="Home page: orders due, stock needed and sales" width="48%" /></a>
+  <a href="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-orders.png"><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-orders.png" alt="Orders by channel and stage" width="48%" /></a>
+  <br />
+  <a href="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-purchasing.png"><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-purchasing.png" alt="Purchase orders awaiting approval or delivery" width="48%" /></a>
+  <a href="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-production.png"><img src="https://raw.githubusercontent.com/Sotired001/Sotired001/main/assets/thread-ops-production.png" alt="Embroidery work by due date" width="48%" /></a>
+</p>
+
+I also test local language models for tool selection, latency and concurrency. In one load test on a single AMD Strix Halo system, four requests ran at once and a fifth waited in the queue, then completed.
+
+**Stack:** Rust · TypeScript · React · SQLite · Linux · Model Context Protocol (MCP)
